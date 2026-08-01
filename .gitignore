@@ -1,0 +1,10 @@
+# Agent credentials & local state (keep committed command/skill definitions)
+.gemini/oauth_creds.json
+.gemini/*.token
+.claude/settings.local.json
+.antigravity/
+.codex/auth.json
+
+# OS / editor cruft
+.DS_Store
+*.swp
