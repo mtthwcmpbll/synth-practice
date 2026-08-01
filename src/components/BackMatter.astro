@@ -1,0 +1,31 @@
+---
+interface Props {
+  data: {
+    tag: string; title: string; intro?: string;
+    rotation?: { week: string; exercises: string }[];
+    notesLabel?: string;
+  };
+  noteLines?: number;
+}
+const { data, noteLines = 9 } = Astro.props;
+---
+<div class="matter">
+  <header class="matter__head"><p class="matter__tag">{data.tag}</p></header>
+  <h1>{data.title}</h1>
+  {data.intro && <p>{data.intro}</p>}
+  <ol class="rotation">
+    {(data.rotation ?? []).map((r) => (
+      <li>
+        <span class="rotation__box" />
+        <span class="rotation__week">week {r.week}</span>
+        <span>exercises {r.exercises}</span>
+      </li>
+    ))}
+  </ol>
+  <div class="notes">
+    <h2>{data.notesLabel ?? 'notes'}</h2>
+    <div class="notes__lines">
+      {Array.from({ length: noteLines }).map(() => <i />)}
+    </div>
+  </div>
+</div>

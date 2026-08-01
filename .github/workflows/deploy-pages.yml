@@ -1,0 +1,77 @@
+name: Deploy zine to GitHub Pages
+
+# The full `npm run zine` pipeline runs here, not just `astro build`:
+# scripts/render-pdf.mjs fails the job if any page overflows its box or if the
+# page count stops being a multiple of 4 (saddle stitch needs that). So a prose
+# edit that pushes a lesson off the bottom of p8 breaks CI instead of quietly
+# shipping a clipped page.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let an in-flight deploy finish rather than cancelling it — a half-applied
+# Pages deploy is worse than a slightly stale one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          # Creates the Pages site on first run so this doesn't need enabling
+          # by hand in Settings -> Pages.
+          enablement: true
+
+      # The package.json postinstall ends in `|| true`, so a failed browser
+      # download would surface much later as a confusing crash in the PDF step.
+      # Skip it here and install Chromium explicitly below, where it can fail loudly.
+      - name: Install dependencies
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build zine (checks -> site -> A5 PDF -> A4 imposition)
+        run: npm run zine
+
+      # Publish the print files next to the site, at:
+      #   /opz-zine-PRINT-a4.pdf   imposed, print double-sided on short edge
+      #   /opz-zine-pages-a5.pdf   16 A5 pages in reading order
+      - name: Publish PDFs alongside the site
+        run: cp out/*.pdf dist/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

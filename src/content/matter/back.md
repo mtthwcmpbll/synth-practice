@@ -1,0 +1,25 @@
+---
+order: 2
+kind: "back"
+title: "The rotation"
+tag: "BACK COVER"
+intro: "Eight weeks, then start again with everything a level harder. Cross off a week when every exercise in it has at least three dates."
+rotation:
+  - week: "1"
+    exercises: "01, 02"
+  - week: "2"
+    exercises: "03, 04"
+  - week: "3"
+    exercises: "04, 05"
+  - week: "4"
+    exercises: "05, 06"
+  - week: "5"
+    exercises: "06, 07, 08"
+  - week: "6"
+    exercises: "08, 09"
+  - week: "7"
+    exercises: "10, 11"
+  - week: "8"
+    exercises: "12, 13"
+notesLabel: "notes"
+---

@@ -1,0 +1,93 @@
+---
+/**
+ * /print — 16 A5 pages in READING order, one <section class="page"> each.
+ *
+ * This is what Playwright turns into opz-zine-pages-a5.pdf. It is deliberately
+ * NOT imposed: scripts/impose.mjs reshuffles the finished PDF onto A4 sheets
+ * afterwards. Keeping the two concerns apart means you can proofread this file
+ * in reading order and still get a foldable booklet at the end.
+ */
+import { getCollection, render } from 'astro:content';
+import ExerciseBody from '../components/ExerciseBody.astro';
+import Cover from '../components/Cover.astro';
+import BackMatter from '../components/BackMatter.astro';
+import LogStrip from '../components/LogStrip.astro';
+import '../styles/tokens.css';
+import '../styles/print.css';
+
+const exercises = (await getCollection('exercises'))
+  .sort((a, b) => a.data.order - b.data.order);
+const matter = await getCollection('matter');
+const howto = matter.find((m) => m.data.kind === 'howto')!;
+const back = matter.find((m) => m.data.kind === 'back')!;
+const { Content: HowtoBody } = await render(howto);
+
+// Page 1 is the cover (recto), page 2 the how-to (verso), then the exercises,
+// then the back cover. Folio numbers drive the recto/verso mirroring.
+type Slot =
+  | { kind: 'cover' }
+  | { kind: 'howto' }
+  | { kind: 'ex'; entry: (typeof exercises)[number] }
+  | { kind: 'back' };
+
+const slots: Slot[] = [
+  { kind: 'cover' },
+  { kind: 'howto' },
+  ...exercises.map((entry) => ({ kind: 'ex', entry }) as Slot),
+  { kind: 'back' },
+];
+
+if (slots.length % 4 !== 0) {
+  throw new Error(
+    `Saddle stitch needs a multiple of 4 pages; this book has ${slots.length}. `
+    + `Add or remove exercises in fours, or pad with blanks.`,
+  );
+}
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>OP-Z Field Manual — print</title>
+    <meta name="page-count" content={String(slots.length)} />
+  </head>
+  <body>
+    {slots.map((slot, i) => {
+      const folio = i + 1;
+      const recto = folio % 2 === 1;
+      const side = recto ? 'right' : 'left';
+      const strip = slot.kind === 'ex';
+      return (
+        <section
+          class:list={[
+            'page',
+            recto ? 'page--recto' : 'page--verso',
+            !strip && 'page--nostrip',
+            `page--${slot.kind}`,
+          ]}
+          data-folio={folio}
+        >
+          {slot.kind === 'cover' && <Cover />}
+
+          {slot.kind !== 'cover' && (
+            <div class="page__body">
+              {slot.kind === 'howto' && (
+                <div class="matter">
+                  <header class="matter__head">
+                    <p class="matter__tag">{howto.data.tag}</p>
+                  </header>
+                  <h1>{howto.data.title}</h1>
+                  <HowtoBody />
+                </div>
+              )}
+              {slot.kind === 'ex' && <ExerciseBody data={slot.entry.data} />}
+              {slot.kind === 'back' && <BackMatter data={back.data} />}
+            </div>
+          )}
+
+          {strip && <LogStrip side={side} />}
+          {slot.kind !== 'cover' && <span class="folio">{folio}</span>}
+        </section>
+      );
+    })}
+  </body>
+</html>

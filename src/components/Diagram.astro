@@ -1,0 +1,24 @@
+---
+/**
+ * Renders one diagram spec to inline SVG.
+ *
+ * The drawing itself lives in src/lib/diagrams.mjs as dependency-free ESM so
+ * it can be unit-tested in plain node (see scripts/check-diagrams.mjs) and
+ * reused anywhere. This component is only the Astro seam.
+ */
+import { renderDiagram } from '../lib/diagrams.mjs';
+
+interface Props {
+  spec: Record<string, any>;
+  /** body width in millimetres — the print column is 104.5mm */
+  widthMm?: number;
+}
+const { spec, widthMm = 104.5 } = Astro.props;
+const svg = renderDiagram(spec, widthMm);
+---
+<figure class="diagram-wrap" set:html={svg} />
+
+<style>
+  .diagram-wrap { margin: 0; }
+  .diagram-wrap :global(svg) { display: block; width: 100%; height: auto; }
+</style>

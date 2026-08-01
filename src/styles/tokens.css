@@ -1,0 +1,117 @@
+/*
+ * Shared design tokens.
+ *
+ * Sizes are in points because the original ReportLab build was specified in
+ * points, and keeping the numbers identical made the port verifiable. Boxes
+ * and margins are in millimetres because paper is.
+ *
+ * FONT WARNING: this uses a system stack. Chrome will resolve Helvetica on
+ * macOS and (usually) Liberation Sans on Linux, which have different metrics
+ * — so the overflow check in scripts/render-pdf.mjs can pass on one machine
+ * and fail on another. If you care about byte-identical output across
+ * machines, drop a .woff2 into public/fonts/ and @font-face it here.
+ */
+
+:root {
+  --font: Helvetica, "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+
+  --fs-body: 7.6pt;
+  --fs-small: 7.4pt;
+  --fs-note: 7.2pt;
+  --fs-label: 6.4pt;
+  --fs-tag: 6.2pt;
+  --fs-title: 14.5pt;
+  --fs-num: 22pt;
+  --fs-folio: 6.4pt;
+
+  --lh: 1.3;
+
+  --rule-thin: 0.14mm;
+  --rule: 0.22mm;
+  --rule-mid: 0.25mm;
+  --rule-heavy: 0.5mm;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font);
+  color: #000;
+  background: #fff;
+  margin: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* --- shared exercise anatomy ------------------------------------------- */
+
+.ex {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+}
+.ex > * { flex: none; }
+
+.ex__tag {
+  margin: 0;
+  font-size: var(--fs-tag);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.ex__head { border-bottom: var(--rule-heavy) solid #000; padding-bottom: 1mm; }
+.ex__title { display: flex; align-items: baseline; gap: 4mm; margin-top: 2.4mm; }
+.ex__num { font-size: var(--fs-num); font-weight: 700; line-height: 1; min-width: 13mm; }
+.ex__title h2 { margin: 0; font-size: var(--fs-title); font-weight: 700; line-height: 1.16; }
+
+.ex__why {
+  font-style: italic;
+  font-size: var(--fs-small);
+  margin: 3.4mm 0 3.4mm;
+}
+
+/* small caps label with a rule running to the right margin */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  margin: 0 0 1.3mm;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.label::after {
+  content: "";
+  flex: 1;
+  border-top: var(--rule) solid #000;
+}
+
+.ex__setup { margin: 0 0 3.2mm; font-size: var(--fs-small); }
+
+.ex__do { margin: 0; padding-left: 5.2mm; }
+.ex__do li { margin-bottom: 1.7mm; padding-left: 0.6mm; }
+.ex__do li::marker { font-weight: 700; }
+
+/* the ReportLab Flex blocks, in CSS */
+.flex { display: block; min-height: 0; }
+.flex--a { flex: 1 1 0; }
+.flex--b { flex: 1.15 1 0; }
+
+.note {
+  border: 0.32mm solid #000;
+  padding: 2.4mm;
+  margin: 3mm 0 2.8mm;
+}
+.note__label {
+  margin: 0 0 1.6mm;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.note__body { margin: 0; font-style: italic; font-size: var(--fs-note); }
+
+.ex__levelup { margin: 0; font-size: var(--fs-small); }
+
+.diagram-wrap + .diagram-wrap { margin-top: 3mm; }
