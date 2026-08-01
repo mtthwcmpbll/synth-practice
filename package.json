@@ -1,0 +1,24 @@
+{
+  "name": "opz-zine",
+  "version": "1.1.0",
+  "type": "module",
+  "private": true,
+  "description": "OP-Z Field Manual — a practice zine, authored in Astro, printed as a saddle-stitched A4 booklet",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check-diagrams.mjs",
+    "pdf": "node scripts/render-pdf.mjs",
+    "impose": "node scripts/impose.mjs",
+    "zine": "npm run check && npm run build && npm run pdf && npm run impose",
+    "postinstall": "playwright install chromium --with-deps || playwright install chromium || true"
+  },
+  "dependencies": {
+    "astro": "^5.6.0"
+  },
+  "devDependencies": {
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.52.0"
+  }
+}

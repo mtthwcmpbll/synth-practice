@@ -1,0 +1,63 @@
+---
+/**
+ * The practice log: one row per session, tick the box and write the date.
+ * Lives in the OUTER margin, so it flips sides between recto and verso and
+ * always lands on the open edge of the folded booklet, never the fold.
+ */
+interface Props { rows?: number; side: 'left' | 'right' }
+const { rows = 10, side } = Astro.props;
+---
+<aside class:list={['logstrip', `logstrip--${side}`]}>
+  <div class="logstrip__title">PRACTICE LOG</div>
+  <ol class="logstrip__rows">
+    {Array.from({ length: rows }).map(() => (
+      <li class="logstrip__row">
+        <span class="logstrip__box" />
+        <span class="logstrip__line">date</span>
+      </li>
+    ))}
+  </ol>
+</aside>
+
+<style>
+  .logstrip {
+    position: absolute;
+    top: var(--margin-top);
+    bottom: var(--margin-bottom);
+    width: var(--strip-w);
+    display: flex;
+    flex-direction: column;
+  }
+  .logstrip--right { right: var(--margin-outer); border-left: var(--rule) solid #000; }
+  .logstrip--left  { left:  var(--margin-outer); border-right: var(--rule) solid #000; }
+
+  .logstrip__title {
+    writing-mode: vertical-rl;
+    font-size: 6pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    height: 16mm;
+    padding-left: 3.2mm;
+  }
+  .logstrip__rows {
+    list-style: none;
+    margin: 0;
+    padding: 0 2.5mm 0 3.2mm;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .logstrip__row { display: flex; align-items: flex-end; gap: 1.4mm; }
+  .logstrip__box {
+    width: 3.4mm; height: 3.4mm; flex: none;
+    border: var(--rule-mid) solid #000;
+  }
+  .logstrip__line {
+    flex: 1;
+    border-bottom: var(--rule-thin) solid #000;
+    font-size: 4.6pt;
+    line-height: 1;
+    padding-bottom: 0.4mm;
+  }
+</style>

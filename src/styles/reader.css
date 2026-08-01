@@ -1,0 +1,86 @@
+/*
+ * Reader styles — the "read it on your phone before you print it" view.
+ *
+ * Same components, same content, no page boxes. This replaces the
+ * phone-shaped PDF from the ReportLab build, which was always a compromise:
+ * a real responsive page is simply better on a phone than a 94mm PDF.
+ */
+
+body {
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.55;
+  padding: 0 0 6rem;
+}
+
+.wrap { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; }
+
+.masthead { padding: 3rem 0 2rem; border-bottom: 2px solid #000; }
+.masthead h1 { font-size: 1.9rem; margin: 0.4rem 0 0; letter-spacing: -0.01em; }
+.masthead p { margin: 0.4rem 0 0; font-style: italic; color: #444; }
+.masthead .kicker { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; margin: 0; }
+
+.toc { margin: 2rem 0 3rem; padding: 0; list-style: none; }
+.toc li { border-bottom: 1px solid #ddd; }
+.toc a {
+  display: flex; gap: 0.9rem; align-items: baseline;
+  padding: 0.6rem 0; color: #000; text-decoration: none;
+}
+.toc a:hover { background: #f4f4f4; }
+.toc b { font-variant-numeric: tabular-nums; }
+.toc em { margin-left: auto; font-size: 0.68rem; letter-spacing: 0.06em; color: #777; font-style: normal; }
+
+/* the reader overrides the print type scale wholesale */
+.reader .ex {
+  display: block;
+  height: auto;
+  font-size: 1rem;
+  line-height: 1.55;
+  padding: 2.5rem 0;
+  border-bottom: 1px solid #ddd;
+}
+.reader .flex { display: none; }
+.reader .ex__tag { font-size: 0.68rem; letter-spacing: 0.08em; color: #777; }
+.reader .ex__head { border-bottom-width: 2px; padding-bottom: 0.4rem; }
+.reader .ex__title { gap: 0.9rem; margin-top: 0.6rem; }
+.reader .ex__num { font-size: 2rem; min-width: auto; }
+.reader .ex__title h2 { font-size: 1.35rem; }
+.reader .ex__why { font-size: 1rem; margin: 1rem 0 1.6rem; color: #333; }
+.reader .label { font-size: 0.7rem; margin-bottom: 0.5rem; }
+.reader .ex__setup,
+.reader .ex__levelup { font-size: 1rem; margin-bottom: 1.6rem; }
+.reader .ex__do { padding-left: 1.4rem; margin-bottom: 1.6rem; }
+.reader .ex__do li { margin-bottom: 0.7rem; }
+.reader .note { border-width: 2px; padding: 1rem; margin: 1.6rem 0; }
+.reader .note__body { font-size: 0.95rem; }
+.reader .diagram-wrap { margin: 1.6rem 0; }
+.reader .diagram-wrap + .diagram-wrap { margin-top: 1.6rem; }
+
+.readerlog { margin: 1.5rem 0 0; }
+.readerlog__label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.readerlog__row { display: flex; gap: 0.6rem; margin-top: 0.6rem; }
+.readerlog__row span {
+  flex: 1; height: 1.6rem;
+  border: 1px solid #bbb; border-radius: 2px;
+}
+
+.matter { font-size: 1rem; }
+.matter h1 { font-size: 1.5rem; }
+.matter h2 { font-size: 0.72rem; margin-top: 1.6rem; }
+.matter p { font-size: 1rem; }
+
+.printnote {
+  margin: 3rem 0;
+  padding: 1.1rem 1.25rem;
+  border: 2px solid #000;
+  font-size: 0.92rem;
+}
+.printnote p { margin: 0.4rem 0 0; }
+.printnote p:first-child { margin: 0; font-weight: 700; }
+
+@media (prefers-color-scheme: dark) {
+  /* The diagrams are hard-coded black on white by design — inverting them
+     would misrepresent what comes out of the printer, so the reader stays
+     light in both schemes. */
+  body { background: #fff; color: #000; }
+}

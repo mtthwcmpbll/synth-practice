@@ -1,0 +1,81 @@
+---
+/**
+ * / — the reader. Everything in one scrolling column, sized for a phone.
+ * Read it here, fix the lessons here, then run `npm run zine` for paper.
+ */
+import { getCollection, render } from 'astro:content';
+import ExerciseBody from '../components/ExerciseBody.astro';
+import BackMatter from '../components/BackMatter.astro';
+import { BOOK } from '../data/book';
+import '../styles/tokens.css';
+import '../styles/reader.css';
+
+const exercises = (await getCollection('exercises'))
+  .sort((a, b) => a.data.order - b.data.order);
+const matter = await getCollection('matter');
+const howto = matter.find((m) => m.data.kind === 'howto')!;
+const back = matter.find((m) => m.data.kind === 'back')!;
+const { Content: HowtoBody } = await render(howto);
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{BOOK.title}</title>
+    <meta name="description" content={BOOK.subtitle} />
+  </head>
+  <body class="reader">
+    <div class="wrap">
+      <header class="masthead">
+        <p class="kicker">{BOOK.kicker}</p>
+        <h1>{BOOK.title}</h1>
+        <p>{BOOK.subtitle} — {BOOK.edition}</p>
+      </header>
+
+      <ol class="toc">
+        {exercises.map((e) => (
+          <li>
+            <a href={`#ex-${e.data.num}`}>
+              <b>{e.data.num}</b>
+              <span>{e.data.title}</span>
+              <em>{e.data.tag}</em>
+            </a>
+          </li>
+        ))}
+      </ol>
+
+      <section class="matter">
+        <h1>{howto.data.title}</h1>
+        <HowtoBody />
+      </section>
+
+      {exercises.map(async (e) => {
+        const { Content } = await render(e);
+        return (
+          <section id={`ex-${e.data.num}`}>
+            <ExerciseBody data={e.data} widthMm={104.5} />
+            <div class="readerlog">
+              <p class="readerlog__label">Practice log — on paper only</p>
+              <div class="readerlog__row">
+                {Array.from({ length: 5 }).map(() => <span />)}
+              </div>
+            </div>
+            <Content />
+          </section>
+        );
+      })}
+
+      <section class="matter"><BackMatter data={back.data} noteLines={0} /></section>
+
+      <aside class="printnote">
+        <p>Printing</p>
+        <p>
+          Run <code>npm run zine</code>. Print <code>opz-zine-PRINT-a4.pdf</code>
+          on A4, double-sided, flip on SHORT edge, scale 100% / Actual Size.
+          Fold the four sheets in half together and staple twice on the fold.
+          If the backs come out upside down, switch the flip to long edge.
+        </p>
+      </aside>
+    </div>
+  </body>
+</html>

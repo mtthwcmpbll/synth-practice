@@ -1,0 +1,63 @@
+---
+/**
+ * The anatomy of an exercise, shared by /print and /.
+ *
+ * SET UP -> DO -> diagrams -> LISTEN FOR -> LEVEL UP.
+ *
+ * The two <span class="flex"> spacers are the CSS equivalent of the Flex
+ * blocks in the original ReportLab engine: they absorb leftover vertical
+ * space so LISTEN FOR and LEVEL UP stay pinned to the foot of the page while
+ * the diagrams float in whatever gap is left. On the reader they collapse to
+ * nothing, because nothing is pinned there.
+ */
+import Diagram from './Diagram.astro';
+
+interface Props {
+  data: {
+    num: string;
+    tag: string;
+    title: string;
+    why: string;
+    setup: string;
+    do: string[];
+    listen: string;
+    levelUp: string;
+    diagrams: Record<string, any>[];
+  };
+  widthMm?: number;
+}
+const { data, widthMm } = Astro.props;
+---
+<article class="ex">
+  <header class="ex__head">
+    <p class="ex__tag">{data.tag}</p>
+    <div class="ex__title">
+      <span class="ex__num">{data.num}</span>
+      <h2>{data.title}</h2>
+    </div>
+  </header>
+
+  <p class="ex__why">{data.why}</p>
+
+  <p class="label">Set up</p>
+  <p class="ex__setup">{data.setup}</p>
+
+  <p class="label">Do</p>
+  <ol class="ex__do">
+    {data.do.map((step) => <li>{step}</li>)}
+  </ol>
+
+  <span class="flex flex--a" />
+
+  {data.diagrams.map((spec) => <Diagram spec={spec} widthMm={widthMm} />)}
+
+  <span class="flex flex--b" />
+
+  <aside class="note">
+    <p class="note__label">Listen for</p>
+    <p class="note__body">{data.listen}</p>
+  </aside>
+
+  <p class="label">Level up</p>
+  <p class="ex__levelup">{data.levelUp}</p>
+</article>

@@ -5,6 +5,13 @@
 .antigravity/
 .codex/auth.json
 
+# Node / Astro build output
+node_modules/
+dist/
+out/
+.astro/
+*.log
+
 # OS / editor cruft
 .DS_Store
 *.swp

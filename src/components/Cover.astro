@@ -1,0 +1,20 @@
+---
+import Diagram from './Diagram.astro';
+import { BOOK } from '../data/book';
+---
+<div class="cover__frame">
+  <p class="cover__kicker">{BOOK.kicker}</p>
+  <h1 class="cover__title">{BOOK.title}</h1>
+  <p class="cover__sub">{BOOK.subtitle}</p>
+  <div class="cover__art">
+    <Diagram spec={{ type: 'keyboard', h: 30, octaves: 2,
+                     marks: { '0': '', '4': '', '7': '', '12': '' } }} />
+  </div>
+  <p class="cover__edition">{BOOK.edition}</p>
+  <div class="cover__fields">
+    {BOOK.coverFields.map((f) => (
+      <div class="cover__field"><span>{f}</span><i /></div>
+    ))}
+  </div>
+  <p class="cover__foot">{BOOK.coverFoot}</p>
+</div>
