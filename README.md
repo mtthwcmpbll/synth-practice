@@ -7,6 +7,14 @@ page.
 Authored as an Astro site. Read it on your phone, then print it as a
 saddle-stitched A4 booklet.
 
+### **[Read it online → mtthwcmpbll.github.io/synth-practice](https://mtthwcmpbll.github.io/synth-practice/)**
+
+Published from `main` on every push by
+[`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml), which
+runs the full `npm run zine` pipeline rather than just `astro build` — so a prose
+edit that pushes a lesson off the bottom of a page fails CI instead of quietly
+shipping a clipped page.
+
 ---
 
 ## Quick start
