@@ -15,9 +15,12 @@
  *
  * Two facts worth knowing before editing:
  *
- *  - Step buttons and white keys share a 12.49 mm pitch. That is a real design
- *    property of the instrument, not a rounding coincidence, and it is why a
- *    step row can be drawn column-aligned with the keyboard below it.
+ *  - Every control is a ROUND button in a square cell. There are no
+ *    piano-shaped keys on this instrument, even though the value keys sit in a
+ *    piano's black-key grouping.
+ *  - Step buttons and component keys share a 12.49 mm pitch, so the 14
+ *    component keys sit directly under step buttons 3-16. That is a real design
+ *    property, visible in a photograph, not a rounding coincidence.
  *  - The keyboard is F-based across two octaves, matching the hardware. The
  *    generic `keyboard` primitive in src/lib/diagrams.mjs is C-based and stays
  *    that way; it draws theory, this draws an instrument.
@@ -79,15 +82,28 @@ function deepFreeze(o) {
 const G = Object.fromEntries(Object.keys(PXBOX).map((k) => [k, R[k]()]));
 const KB = G.keyboard;
 
+/**
+ * The keyboard is NOT piano-shaped. It is two rows of round buttons:
+ * "value keys" on top, sitting in the 3-2-3-2 grouping where a piano's black
+ * keys would be, and 14 evenly spaced "component keys" below. Teenage
+ * engineering's own interface overview labels them [a] and [b].
+ *
+ * The 14 component keys share the 12.49mm pitch of the step buttons and line
+ * up underneath steps 3-16 — visible in a photograph of the instrument, and
+ * the reason a step row can be drawn column-aligned with the keys.
+ */
+const KB_TOP = { x: KB.x, y: KB.y, w: KB.w, h: r4(KB.h / 2) };
+const KB_BOT = { x: KB.x, y: r4(KB.y + KB.h / 2), w: KB.w, h: r4(KB.h / 2) };
+
 const WHITE_PITCH = KB.w / 14;   // 12.4936
-const BLACK_W = WHITE_PITCH * 0.62;
-const BLACK_H = KB.h * 0.6;
+const BLACK_W = WHITE_PITCH;     // value keys are buttons, not slivers
 
 /**
- * White keys run F G A B C D E, twice. So within an octave the black keys sit
- * above white indices 0,1,2 (F# G# A#) and 4,5 (C# D#) — there is no black key
- * at B|C or at E|F. Derived rather than transcribed, because a hand-typed list
- * of ten offsets is exactly the kind of thing that silently acquires a typo.
+ * Component keys run F G A B C D E, twice. Value keys sit above the gaps at
+ * component indices 0,1,2 (F# G# A#) and 4,5 (C# D#) — nothing at B|C or E|F,
+ * which is what produces the 3-2-3-2 grouping you can see on the instrument.
+ * Derived rather than transcribed: a hand-typed list of ten offsets is exactly
+ * the kind of thing that silently acquires a typo.
  */
 const BLACK_AFTER = [0, 1, 2, 4, 5];
 const BLACK_NAMES = ['f#', 'g#', 'a#', 'c#', 'd#'];
@@ -102,7 +118,7 @@ for (let oct = 0; oct < 2; oct++) {
     blackMembers.push(`${BLACK_NAMES[k]}${oct + 1}`);
     // centre sits on the boundary between two whites; store the left edge
     const centre = (oct * 7 + BLACK_AFTER[k] + 1) * WHITE_PITCH;
-    blackOffsets.push(Number((centre - BLACK_W / 2).toFixed(4)));
+    blackOffsets.push(r4(centre - BLACK_W / 2));
   }
 }
 
@@ -161,16 +177,16 @@ export const opz = deepFreeze({
       members: Array.from({ length: 16 }, (_, i) => String(i + 1)),
     },
     {
-      id: 'key', label: 'white keys', box: KB, count: 14,
-      pitch: WHITE_PITCH, shape: 'key-white', hasLed: true, snap: 7,
+      id: 'key', label: 'component keys', box: KB_BOT, count: 14,
+      pitch: WHITE_PITCH, shape: 'button', hasLed: true, snap: 7,
       labelStyle: 'note',
       members: whiteMembers,
     },
     {
-      id: 'key-black', label: 'black keys', box: R.keyboard(), count: 10,
-      offsets: blackOffsets, memberWidth: Number(BLACK_W.toFixed(4)),
-      memberHeight: Number(BLACK_H.toFixed(4)),
-      shape: 'key-black', hasLed: true,
+      id: 'key-value', label: 'value keys', box: KB_TOP, count: 10,
+      offsets: blackOffsets, memberWidth: r4(BLACK_W),
+      memberHeight: KB_TOP.h,
+      shape: 'button', hasLed: true,
       members: blackMembers,
     },
     {
@@ -204,7 +220,7 @@ export const opz = deepFreeze({
     { id: 'step-buttons', label: 'step buttons', box: R.steps(), contains: ['step'] },
     { id: 'record-button', label: 'record', box: R.record(), contains: ['record'] },
     { id: 'transport-buttons', label: 'transport', box: R.transport(), contains: ['transport'] },
-    { id: 'musical-keyboard', label: 'keyboard', box: R.keyboard(), contains: ['key', 'key-black'] },
+    { id: 'musical-keyboard', label: 'keyboard', box: R.keyboard(), contains: ['key', 'key-value'] },
     { id: 'transpose-buttons', label: 'transpose', box: R.transpose(), contains: ['transpose'] },
     { id: 'shift-button', label: 'shift', box: R.shift(), contains: ['shift'] },
   ],

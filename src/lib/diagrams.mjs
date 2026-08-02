@@ -620,18 +620,24 @@ export function device(spec) {
       const by = Y(b.y) + pad;
       const bw = b.w * scale - pad * 2;
       const bh = b.h * scale - pad * 2;
-      const fill = g.colours?.[i] ? profile.palette[g.colours[i]].srgb
-        : (g.shape === 'key-black' ? '#000' : 'none');
+      const fill = g.colours?.[i] ? profile.palette[g.colours[i]].srgb : 'none';
 
+      // Every control on this instrument is a ROUND button seated in a square
+      // cell — there are no piano-shaped keys, even where the value keys sit
+      // in a piano's black-key grouping. Drawing rectangles here was wrong.
+      const named = autoLabel(g, i, bw);
+      const drop = g.shape === 'dial' && named ? 4.4 : 0;
+      const cy = by + (bh - drop) / 2;
+      const rr = Math.min(bw, bh - drop) / 2 * (g.shape === 'dial' ? 0.86 : 0.72);
+      out.push(circle(bx + bw / 2, cy, rr, fill, LW));
       if (g.shape === 'dial') {
-        // Leave room under the dial for its name; a coloured disc with the
-        // label sitting on top of it is unreadable at either extreme of the
-        // palette, and unlabelled it is unreadable in grayscale.
-        const named = autoLabel(g, i, bw);
-        const rr = Math.min(bw, bh - (named ? 4.4 : 0)) / 2 * 0.86;
-        out.push(circle(bx + bw / 2, by + (bh - (named ? 4.4 : 0)) / 2, rr, fill, LW));
-      } else {
-        out.push(rect(bx, by, bw, bh, fill, LW));
+        // the dial's moulded cross, which is how it reads on the instrument
+        out.push(line(bx + bw / 2 - rr * 0.34, cy, bx + bw / 2 + rr * 0.34, cy));
+        out.push(line(bx + bw / 2, cy - rr * 0.34, bx + bw / 2, cy + rr * 0.34));
+        out.push(circle(bx + bw / 2, cy, rr * 0.34, 'none', LW));
+      } else if (!named && !leds[id] && rr > 1.1) {
+        // unlabelled buttons carry the small centre dot of the real thing
+        out.push(circle(bx + bw / 2, cy, Math.min(rr * 0.22, 0.6), '#000', LW * 0.6));
       }
 
       const ledName = leds[id];
@@ -642,25 +648,19 @@ export function device(spec) {
           profile.palette[led.colour].srgb));
       } else if (labels[id] || autoLabel(g, i, bw)) {
         const s = labels[id] ?? autoLabel(g, i, bw);
-        const onKey = g.shape === 'key-white' || g.shape === 'key-black';
-        const ty = g.shape === 'dial' ? by + bh - 1.0
-          : onKey ? by + bh - 1.4
-            : by + bh / 2 + 0.7;
+        const ty = g.shape === 'dial' ? by + bh - 1.0 : by + bh / 2 + 0.7;
         out.push(text(bx + bw / 2, ty, s, {
-          size: Math.max(4, Math.min(6.2, bw * 0.72)),
-          weight: 'bold', fill: g.shape === 'key-black' ? '#fff' : '#000',
+          size: Math.max(4, Math.min(6.2, bw * 0.62)),
+          weight: 'bold', fill: '#000',
         }));
       }
 
       if (emphasised.has(id)) {
         const m = 0.5;
-        if (g.shape === 'dial') {
-          const drop = autoLabel(g, i, bw) ? 4.4 : 0;
-          out.push(circle(bx + bw / 2, by + (bh - drop) / 2,
-            Math.min(bw, bh - drop) / 2 * 0.86 + m, 'none', EMPH));
-        } else {
-          out.push(rect(bx - m, by - m, bw + m * 2, bh + m * 2, 'none', EMPH));
-        }
+        const d2 = g.shape === 'dial' && autoLabel(g, i, bw) ? 4.4 : 0;
+        out.push(circle(bx + bw / 2, by + (bh - d2) / 2,
+          Math.min(bw, bh - d2) / 2 * (g.shape === 'dial' ? 0.86 : 0.72) + m,
+          'none', EMPH));
       }
     }
   }

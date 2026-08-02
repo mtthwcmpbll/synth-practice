@@ -161,6 +161,12 @@ Three things it does on your behalf:
 - **Names controls only when they fit.** Below 7mm a step carries no number,
   which keeps the full-device view clean and cropped views legible.
 
+Every control is a **round button** in a square cell — the instrument has no
+piano-shaped keys. The keyboard band is two rows of buttons: ten value keys on
+top in the 3-2-3-2 grouping where a piano's black keys would sit, and fourteen
+evenly spaced component keys below. Those fourteen share the step buttons'
+12.49mm pitch and sit directly under steps 3-16.
+
 The OP-Z geometry is derived from teenage engineering's own published interface
 layout and checked against the published device size to 0.17%; see
 `src/data/devices/op-z.mjs` and `specs/001-opz-device-diagram/research-geometry.md`.

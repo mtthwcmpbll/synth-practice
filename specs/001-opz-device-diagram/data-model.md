@@ -49,17 +49,20 @@ A set of one or more physically identical controls laid out on a pitch.
 | `count` | integer | ≥ 1 |
 | `pitch` | number | mm between member centres; omitted when `count` is 1 |
 | `members` | string[] | id suffixes; length must equal `count` |
-| `shape` | enum | `button` \| `dial` \| `key-white` \| `key-black` |
+| `shape` | enum | `button` (round, the default for everything) \| `dial` |
 | `hasLed` | boolean | whether members can carry an LED mark |
-| `snap` | integer? | boundary for span views — 4 for steps, 7 for white keys |
+| `snap` | integer? | boundary for span views — 4 for steps, 7 for component keys |
 
 `members` carries suffixes, not full ids: `step` has `["1" … "16"]`, `dial` has
 `["green","blue","yellow","red"]`. Full id is `` `${group.id}.${suffix}` ``, except for singleton
 groups whose id is used bare (`shift`, `record`).
 
-**Note on the keyboard**: white and black keys are separate groups because their boxes, pitches and
-shapes differ. White keys are F-based across two octaves (`key.f1` … `key.e2`, 14 members); black
-keys interleave. Only white keys carry `snap: 7`.
+**Note on the keyboard**: this instrument has no piano-shaped keys. The keyboard band is two rows
+of round buttons — 10 `key-value` buttons on top in the 3-2-3-2 grouping where a piano's black keys
+would sit, and 14 evenly spaced `key` (component) buttons below, F-based across two octaves
+(`key.f1` … `key.e2`). They are separate groups because their rows, spacing and counts differ:
+component keys use a uniform `pitch`, value keys use explicit `offsets`. Only component keys carry
+`snap: 7`.
 
 ---
 

@@ -72,8 +72,8 @@ constitution v1.0.1, and never the sole carrier of meaning.
 | `dial` | `dial.green` `dial.blue` `dial.yellow` `dial.red` | no |
 | `index` | `index.project` `index.mixer` `index.tempo` `index.screen` | no |
 | `step` | `step.1` … `step.16` | **yes** |
-| `key` (white) | `key.f1` … `key.e2` (14, F-based) | **yes** |
-| `key` (black) | `key.f#1` … `key.d#2` (10) | **yes** |
+| `key` (component) | `key.f1` … `key.e2` (14, F-based, evenly spaced) | **yes** |
+| `key-value` | `key-value.f#1` … `key-value.d#2` (10, in 3-2 groups) | **yes** |
 | `track-select` | `track-select` | yes |
 | `record` | `record` | yes |
 | `transport` | `play` `stop` | no |
