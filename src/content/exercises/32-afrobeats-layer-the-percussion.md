@@ -1,6 +1,6 @@
 ---
-num: "20"
-order: 20
+num: "32"
+order: 32
 tag: "RHYTHM"
 title: "Afrobeats — layer the percussion"
 why: "So far one or two tracks carried each groove. Afrobeats, afro-house and amapiano are built the opposite way: no single track is the beat — the beat emerges when several sparse parts interlock. This is the skill of hearing four patterns as one."

@@ -1,6 +1,6 @@
 ---
-num: "29"
-order: 29
+num: "41"
+order: 41
 tag: "RHYTHM"
 title: "Gqom — broken four-to-the-floor"
 why: "South African gqom keeps the weight of four-on-the-floor and breaks its regularity. No hi-hats, hardly any melody — just a syncopated kick, a few tom stabs, and enormous space. This closes the tour where house opened it: same tempo, same low end, and a completely opposite sense of the grid."

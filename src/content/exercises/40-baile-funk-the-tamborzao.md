@@ -1,6 +1,6 @@
 ---
-num: "28"
-order: 28
+num: "40"
+order: 40
 tag: "RHYTHM"
 title: "Baile funk — the tamborzão"
 why: "Rio’s funk is built on the tamborzão: a tumbling loop where the low drums do the dancing. The kick stops keeping time and starts playing a syncopated riff of its own, while a clap holds the room together. It is the most kinetic low-end programming in this book."

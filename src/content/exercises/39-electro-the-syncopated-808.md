@@ -1,6 +1,6 @@
 ---
-num: "27"
-order: 27
+num: "39"
+order: 39
 tag: "RHYTHM"
 title: "Electro — the syncopated 808"
 why: "Before the 808 was a trap sub, it was a robot’s heartbeat. Electro programs the kick as a syncopated line in its own right — off the beat, machine-tight, no swing at all — with a handclap holding 2 and 4. This is the exercise for making a kick dance without ever leaning on the downbeat’s crutch."

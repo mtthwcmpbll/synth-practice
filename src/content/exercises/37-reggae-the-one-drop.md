@@ -1,6 +1,6 @@
 ---
-num: "25"
-order: 25
+num: "37"
+order: 37
 tag: "RHYTHM"
 title: "Reggae — the one drop"
 why: "Every beat so far has landed something on beat 1. The one drop deletes it. Kick and rim strike together on beat 3, beat 1 is left wide open, and the whole feel tips backward. Learning to leave the downbeat empty is one of the most counter-intuitive and useful things a programmer can do."

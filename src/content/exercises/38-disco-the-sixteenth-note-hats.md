@@ -1,6 +1,6 @@
 ---
-num: "26"
-order: 26
+num: "38"
+order: 38
 tag: "RHYTHM"
 title: "Disco — the sixteenth-note hats"
 why: "House kept a disco kick and threw away the drummer. Here you put the drummer back: the same four-on-the-floor, but topped with a busy sixteenth-note hat that opens on the up-beats and a scatter of ghost snares. This is the exercise for hi-hat dynamics — the difference between a machine and a groove."
