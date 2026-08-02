@@ -10,6 +10,7 @@
 import { getCollection, render } from 'astro:content';
 import ExerciseBody from '../components/ExerciseBody.astro';
 import Cover from '../components/Cover.astro';
+import Diagram from '../components/Diagram.astro';
 import BackMatter from '../components/BackMatter.astro';
 import LogStrip from '../components/LogStrip.astro';
 import '../styles/tokens.css';
@@ -77,6 +78,7 @@ if (slots.length % 4 !== 0) {
                   </header>
                   <h1>{howto.data.title}</h1>
                   <HowtoBody />
+                  {howto.data.diagrams.map((spec) => <Diagram spec={spec} />)}
                 </div>
               )}
               {slot.kind === 'ex' && <ExerciseBody data={slot.entry.data} />}

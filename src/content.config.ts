@@ -95,6 +95,9 @@ const matter = defineCollection({
       exercises: z.string(),
     })).optional(),
     notesLabel: z.string().optional(),
+    /** Front matter earns a diagram too — the how-to page is where the reader
+     *  meets the instrument, before any exercise asks them to touch it. */
+    diagrams: z.array(diagram).max(2).default([]),
   }),
 });
 

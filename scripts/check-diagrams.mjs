@@ -60,6 +60,24 @@ for (const spec of SAMPLES) {
   y += spec.h + 8;
 }
 
+// Captions are drawn as one unwrapped line of SVG text. Its x attribute is 0,
+// so the bounds check above cannot see it run off the right edge — it did
+// exactly that on the how-to page, and only a screenshot caught it.
+console.log('\ncaption widths:');
+for (const spec of SAMPLES.filter((s) => s.caption)) {
+  // Helvetica at 6pt averages ~0.5em per character.
+  const estMm = spec.caption.length * (6 * (1 / 2.8346)) * 0.5;
+  const ok = estMm <= W;
+  console.log(`  ${ok ? 'ok  ' : 'FAIL'} ${spec.type.padEnd(9)} `
+    + `~${estMm.toFixed(0)}mm of ${W}mm  "${spec.caption.slice(0, 34)}`
+    + `${spec.caption.length > 34 ? '…' : ''}"`);
+  if (!ok) {
+    failures++;
+    console.error(`         caption is ${spec.caption.length} chars; `
+      + `budget is ~${Math.floor(W / ((6 * (1 / 2.8346)) * 0.5))}`);
+  }
+}
+
 const missing = Object.keys(RENDERERS)
   .filter((k) => !SAMPLES.some((s) => s.type === k));
 if (missing.length) console.warn(`  note: no sample for ${missing.join(', ')}`);
