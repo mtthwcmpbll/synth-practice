@@ -98,6 +98,19 @@
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
 - **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
 
+### Output Media Requirements *(mandatory for any feature that renders content)*
+
+<!--
+  Required by Constitution Principle I (Tri-Medium Parity) and II (Mobile-First and
+  Print-Exact Layout). State acceptance for ALL THREE media. "Same as web" is not an
+  acceptable answer for print.
+-->
+
+- **OM-WEB**: How this reads and behaves at a 360 px viewport width.
+- **OM-PDF**: How this is laid out in `paper` geometry and in `handheld` geometry.
+- **OM-PRINT**: How this reads in grayscale on paper, including what carries meaning when
+  color is removed.
+
 ### Key Entities *(include if feature involves data)*
 
 - **[Entity 1]**: [What it represents, key attributes without implementation]
