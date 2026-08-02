@@ -67,7 +67,7 @@ const exercises = defineCollection({
     num: z.string(),
     /** print order within the booklet */
     order: z.number().int().positive(),
-    tag: z.enum(['MECHANICS', 'THEORY', 'EAR']),
+    tag: z.enum(['MECHANICS', 'THEORY', 'EAR', 'RHYTHM']),
     title: z.string(),
     /** one or two sentences on why this exercise earns a page */
     why: z.string(),

@@ -82,7 +82,7 @@ if (slots.length % 4 !== 0) {
                 </div>
               )}
               {slot.kind === 'ex' && <ExerciseBody data={slot.entry.data} />}
-              {slot.kind === 'back' && <BackMatter data={back.data} />}
+              {slot.kind === 'back' && <BackMatter data={back.data} noteLines={5} />}
             </div>
           )}
 

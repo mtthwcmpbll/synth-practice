@@ -3,7 +3,7 @@ order: 2
 kind: "back"
 title: "The rotation"
 tag: "BACK COVER"
-intro: "Eight weeks, then start again with everything a level harder. Cross off a week when every exercise in it has at least three dates."
+intro: "Twelve weeks — eight of hands and ears, then four of drums — then start again a level harder. Cross off a week when every exercise in it has at least three dates."
 rotation:
   - week: "1"
     exercises: "01, 02"
@@ -21,5 +21,13 @@ rotation:
     exercises: "10, 11"
   - week: "8"
     exercises: "12, 13"
+  - week: "9"
+    exercises: "14, 15"
+  - week: "10"
+    exercises: "16, 17"
+  - week: "11"
+    exercises: "18, 19"
+  - week: "12"
+    exercises: "20, 21"
 notesLabel: "notes"
 ---
