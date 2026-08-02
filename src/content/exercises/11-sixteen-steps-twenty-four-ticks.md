@@ -17,10 +17,12 @@ diagrams:
     h: 18
     filled: [0, 4, 8, 12]
     caption: "kick: 1 5 9 13"
-  - type: "steps"
-    h: 18
-    filled: [0, 2, 4, 6, 8, 10, 12, 14]
-    caption: "hats: every other step — now nudge one"
+  - type: "device"
+    h: 24
+    highlight: ["step.6"]
+    leds:
+      step.6: "purple"
+    caption: "hold step 6 and nudge it late"
 ---
 
 <!-- Optional prose below the fold. Rendered as a footnote on the reader page only, so it can never break the print layout. -->

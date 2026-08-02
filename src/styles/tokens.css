@@ -30,6 +30,27 @@
   --rule: 0.22mm;
   --rule-mid: 0.25mm;
   --rule-heavy: 0.5mm;
+
+  /*
+   * Device colours, for diagrams that reproduce a real colour of the
+   * instrument. APPROXIMATE — teenage engineering publishes colour names, not
+   * values, and sampling a lit LED from product photography is at the mercy of
+   * exposure and white balance. Source of truth is the `palette` in
+   * src/data/devices/op-z.mjs; these mirror it for any CSS that needs it.
+   *
+   * Nothing may depend on these. Colour is fill-only and every shape keeps a
+   * black stroke, so removing colour removes no meaning.
+   */
+  --dev-dial-green: #3fa34d;
+  --dev-dial-blue: #2f6fb2;
+  --dev-dial-yellow: #e0b020;
+  --dev-dial-red: #cf3a2e;
+  --dev-led-white: #ffffff;
+  --dev-led-green: #35c04a;
+  --dev-led-red: #e03b2f;
+  --dev-led-yellow: #f0c419;
+  --dev-led-blue: #2f7fd0;
+  --dev-led-purple: #8b5cf6;
 }
 
 * { box-sizing: border-box; }

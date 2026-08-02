@@ -1,5 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+// @ts-expect-error — dependency-free ESM, deliberately untyped
+import { deviceLayout } from './lib/diagrams.mjs';
 
 /**
  * A diagram spec. These are validated here rather than in the renderer so a
@@ -7,7 +9,7 @@ import { glob } from 'astro/loaders';
  * Keys mirror the arguments of the matching function in src/lib/diagrams.mjs.
  */
 const diagram = z.object({
-  type: z.enum(['keyboard', 'steps', 'notegrid', 'dials', 'fifths', 'tracks']),
+  type: z.enum(['keyboard', 'steps', 'notegrid', 'dials', 'fifths', 'tracks', 'device']),
   /** drawing height in millimetres */
   h: z.number().positive(),
 
@@ -31,10 +33,31 @@ const diagram = z.object({
   // dials
   pointers: z.array(z.number().min(0).max(1)).length(4).optional(),
 
-  // fifths / tracks
+  // fifths / tracks / device
   highlight: z.array(z.union([z.number().int(), z.string()])).optional(),
 
+  // device
+  /** profile id; defaults to the OP-Z */
+  device: z.string().optional(),
+  /** "auto" | "full" | a region id | a span such as "step.1-8" */
+  view: z.string().optional(),
+  /** control id -> LED colour name */
+  leds: z.record(z.string()).optional(),
+
   caption: z.string().optional(),
+}).superRefine((spec, ctx) => {
+  if (spec.type !== 'device') return;
+  // Validate by attempting the real layout: it already resolves control ids,
+  // views, LED colours and the legibility floor, and its messages name the
+  // offending value. Cheaper and truer than restating those rules in Zod.
+  try {
+    deviceLayout({ ...spec, w: 104.5, h: spec.h });
+  } catch (e) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: (e as Error).message,
+    });
+  }
 });
 
 const exercises = defineCollection({
