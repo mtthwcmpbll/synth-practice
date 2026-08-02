@@ -25,9 +25,10 @@ available to raise quality and confidence.
 
 ## Project Conventions
 
-- The project constitution lives in `.specify/memory/constitution.md`. Treat it
-  as the source of truth for principles and constraints once it has been filled
-  in. Start it with `/speckit.constitution`.
+- The project constitution lives in `.specify/memory/constitution.md` and is
+  ratified at v1.0.0. It is the source of truth for principles and constraints,
+  and it supersedes the guidance in this file wherever the two conflict. Amend it
+  with `/speckit.constitution`, never by editing around it.
 - Spec Kit templates, scripts, and workflows live under `.specify/`. Prefer the
   provided commands and scripts over reinventing them.
 - Keep this file as the home for cross-agent guidance. Add project-specific

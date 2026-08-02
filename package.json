@@ -8,7 +8,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "node scripts/check-diagrams.mjs",
+    "check": "node scripts/check-device-profiles.mjs && node scripts/check-diagrams.mjs",
     "pdf": "node scripts/render-pdf.mjs",
     "impose": "node scripts/impose.mjs",
     "zine": "npm run check && npm run build && npm run pdf && npm run impose",

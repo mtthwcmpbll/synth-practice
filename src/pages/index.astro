@@ -5,6 +5,7 @@
  */
 import { getCollection, render } from 'astro:content';
 import ExerciseBody from '../components/ExerciseBody.astro';
+import Diagram from '../components/Diagram.astro';
 import BackMatter from '../components/BackMatter.astro';
 import { BOOK } from '../data/book';
 import '../styles/tokens.css';
@@ -47,6 +48,7 @@ const { Content: HowtoBody } = await render(howto);
       <section class="matter">
         <h1>{howto.data.title}</h1>
         <HowtoBody />
+        {howto.data.diagrams.map((spec) => <Diagram spec={spec} widthMm={104.5} />)}
       </section>
 
       {exercises.map(async (e) => {

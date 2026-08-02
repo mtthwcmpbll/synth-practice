@@ -11,6 +11,7 @@ dist/
 out/
 .astro/
 *.log
+.env*
 
 # OS / editor cruft
 .DS_Store

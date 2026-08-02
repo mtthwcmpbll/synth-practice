@@ -40,7 +40,18 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+*Every principle MUST be evaluated explicitly. An unexamined principle is a failed gate.*
+
+| # | Principle | Status | Notes |
+|---|-----------|--------|-------|
+| I | Tri-Medium Parity | [PASS/FAIL/N/A] | Web, PDF, and print acceptance all defined? Nothing essential hidden behind interaction? |
+| II | Mobile-First and Print-Exact Layout | [PASS/FAIL/N/A] | Usable at 360 px? Both `paper` and `handheld` PDF geometries laid out? Grayscale-legible? |
+| III | Device-Agnostic Core, Device Profiles as Data | [PASS/FAIL/N/A] | Device facts confined to profile data? No OP-Z assumptions in shared code? |
+| IV | Musical Correctness Is a Defect Class | [PASS/FAIL/N/A] | Theory derived from the canonical model? Enharmonic spelling key-correct? No hand-transcription? |
+| V | Deterministic Build-Time Generation | [PASS/FAIL/N/A] | Byte-identical output per commit? Same source for web and PDF? Builds offline? |
+| VI | Pragmatic Testing | [PASS/FAIL/N/A] | Generation logic, profile validation, and bug fixes covered? No coverage-target gate? |
+
+Any FAIL must be recorded in Complexity Tracking below with the rejected simpler alternative.
 
 ## Project Structure
 

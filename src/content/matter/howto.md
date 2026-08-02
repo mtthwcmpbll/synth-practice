@@ -3,6 +3,11 @@ order: 1
 kind: "howto"
 title: "How to use this"
 tag: "READ FIRST"
+diagrams:
+  - type: "device"
+    h: 30
+    view: "full"
+    caption: "the face, drawn to scale"
 ---
 
 ## The margin strip
@@ -24,3 +29,7 @@ A4, double-sided, flip on SHORT edge, scale set to 100% / Actual Size. Four shee
 ## What is not here
 
 Anything you can look up. This is a drill book, not a manual. Keep the TE guide open on your phone for the button combinations.
+
+## The face
+
+Top row: four index buttons at the left, four colour dials at the right. Under them sixteen step buttons, with track at the far left. Under those, two octaves of keys starting on F, with record, transport, transpose and shift stacked to their left. The diagram below is drawn to scale, so the proportions match the instrument in your hands.

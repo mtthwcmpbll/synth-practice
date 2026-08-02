@@ -13,9 +13,9 @@ do:
 listen: "Velocity usually moves the filter as well as the volume. Listen for the brightness change, not just the loudness change — that is what makes it read as ‘played’."
 levelUp: "Take an eight-note bassline and make it groove using only length and velocity. No new notes."
 diagrams:
-  - type: "dials"
+  - type: "device"
     h: 26
-    pointers: [0.3, 0.7, 0.45, 0.85]
+    highlight: ["dial"]
     caption: "four dials × four pages, per track"
   - type: "steps"
     h: 20

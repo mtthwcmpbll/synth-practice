@@ -9,7 +9,10 @@ description: "Task list template for feature implementation"
 
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
+**Tests**: Per Constitution Principle VI (Pragmatic Testing), test tasks are REQUIRED for theory
+and content-generation logic, device profile schema validation, and every bug fix (as a
+regression test). Test tasks are NOT required for styling, copy, or layout changes that alter no
+generated content. Include them accordingly rather than by default or on request.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
@@ -80,9 +83,10 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 1 (REQUIRED for generation logic, profile validation, and bug fixes) ⚠️
 
-> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
+> **NOTE: Authoring order is not mandated (Constitution VI is pragmatic, not test-first), but a
+> regression test for a bug fix MUST be shown failing before the fix lands.**
 
 - [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
 - [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
@@ -106,7 +110,7 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 2 (REQUIRED for generation logic, profile validation, and bug fixes) ⚠️
 
 - [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
 - [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
@@ -128,7 +132,7 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 3 (REQUIRED for generation logic, profile validation, and bug fixes) ⚠️
 
 - [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
 - [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
@@ -157,6 +161,14 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
 - [ ] TXXX Security hardening
 - [ ] TXXX Run quickstart.md validation
+
+### Constitution Verification (required for any change to rendered output)
+
+- [ ] TXXX Verify web output at 360 px viewport width — no horizontal scroll, no clipping
+- [ ] TXXX Verify PDF output in `paper` geometry — margins, type size, no split diagrams
+- [ ] TXXX Verify PDF output in `handheld` geometry — laid out for the size, not a scaled crop
+- [ ] TXXX Verify grayscale print legibility — no meaning carried by color alone
+- [ ] TXXX Verify build determinism — same commit produces byte-identical artifacts
 
 ---
 

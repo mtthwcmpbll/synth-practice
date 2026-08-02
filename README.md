@@ -7,6 +7,14 @@ page.
 Authored as an Astro site. Read it on your phone, then print it as a
 saddle-stitched A4 booklet.
 
+### **[Read it online → mtthwcmpbll.github.io/synth-practice](https://mtthwcmpbll.github.io/synth-practice/)**
+
+Published from `main` on every push by
+[`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml), which
+runs the full `npm run zine` pipeline rather than just `astro build` — so a prose
+edit that pushes a lesson off the bottom of a page fails CI instead of quietly
+shipping a clipped page.
+
 ---
 
 ## Quick start
@@ -22,7 +30,7 @@ npm run zine                      # -> out/*.pdf
 
 | step | what it does |
 |---|---|
-| `npm run check` | renders every diagram type and asserts the geometry lands inside its box |
+| `npm run check` | validates every device profile, then renders every diagram type and asserts the geometry lands inside its box |
 | `npm run build` | Astro static build; validates every lesson against the Zod schema |
 | `npm run pdf` | Playwright prints `/print` to `out/opz-zine-pages-a5.pdf`, failing if any page overflows |
 | `npm run impose` | pdf-lib reshuffles those pages onto `out/opz-zine-PRINT-a4.pdf` |
@@ -97,16 +105,20 @@ refuses to run otherwise.
 
 ## Diagrams
 
-Six primitives in `src/lib/diagrams.mjs`: `keyboard`, `steps`, `notegrid`,
-`dials`, `fifths`, `tracks`. Each takes a spec and returns SVG drawn in a
-millimetre coordinate system with the origin at the top-left.
+Seven primitives in `src/lib/diagrams.mjs`: `keyboard`, `steps`, `notegrid`,
+`dials`, `fifths`, `tracks`, `device`. Each takes a spec and returns SVG drawn
+in a millimetre coordinate system with the origin at the top-left.
 
 The module is **dependency-free ESM on purpose**. It runs in plain node, which
 is what makes `npm run check` possible without spinning up Astro or a browser.
 `Diagram.astro` is just the seam.
 
-Everything is strokes and solid black fills — no greys, no alpha, no raster —
-so it survives a cheap laser printer and a photocopy.
+Everything is strokes and solid fills — no tints, no alpha, no raster — so it
+survives a cheap laser printer and a photocopy. **Colour is allowed only where
+it reproduces a real colour of the instrument** (a dial's own colour, an LED's
+lit colour), it is applied as fill while every shape keeps a black stroke, and
+nothing may depend on it. `npm run check` asserts that stripping every colour
+changes no geometry and removes no element.
 
 Two behaviours worth knowing:
 
@@ -116,6 +128,51 @@ Two behaviours worth knowing:
 - **Marks.** Keys are semitone indices from the lowest C, so `0` is C and `12`
   is the C an octave up. A mark on a white key draws a filled dot with reversed
   text; on a black key it draws an open dot. Both read in black and white.
+
+### The `device` diagram
+
+Draws a to-scale instrument face from profile data in `src/data/devices/`, so
+an exercise can point at real hardware:
+
+```yaml
+- type: "device"
+  h: 24
+  highlight: ["step.6"]        # or ["dial"] for a whole group
+  leds: { step.6: "purple" }
+  caption: "hold step 6 and nudge it late"
+```
+
+Control ids, LED colours and view names are listed in
+[`specs/001-opz-device-diagram/contracts/diagram-spec.md`](specs/001-opz-device-diagram/contracts/diagram-spec.md).
+A typo fails the build and tells you what you probably meant.
+
+Three things it does on your behalf:
+
+- **Crops itself.** `view` defaults to `auto`: the drawing zooms to the
+  narrowest view containing everything you emphasised. Cropping to a *region*
+  is usually not enough — the step row spans almost the whole device, so
+  `step-buttons` buys 6% magnification while `step.1-8` buys 113%. Spans snap
+  to bars of four for steps and to octaves for keys. It **widens rather than
+  dropping** a control that falls outside; a silently cropped-away control
+  would still build and still look right.
+- **Refuses to draw an LED you couldn't read.** A step is 6.14mm at full-device
+  width, so an LED mark there is unreadable. Setting `leds` engages a 9mm floor
+  and, if the view can't meet it, fails the build instead of the photocopier.
+- **Names controls only when they fit.** Below 7mm a step carries no number,
+  which keeps the full-device view clean and cropped views legible.
+
+Every control is a **round button** in a square cell — the instrument has no
+piano-shaped keys. The keyboard band is two rows of buttons: ten value keys on
+top in the 3-2-3-2 grouping where a piano's black keys would sit, and fourteen
+evenly spaced component keys below. Those fourteen share the step buttons'
+12.49mm pitch and sit directly under steps 3-16.
+
+The OP-Z geometry is derived from teenage engineering's own published interface
+layout and checked against the published device size to 0.17%; see
+`src/data/devices/op-z.mjs` and `specs/001-opz-device-diagram/research-geometry.md`.
+The `device` keyboard is **F-based**, matching the hardware; the generic
+`keyboard` primitive stays C-based, because it draws theory rather than an
+instrument.
 
 To eyeball them all at once:
 
@@ -181,6 +238,7 @@ src/
     exercises/*.md     one lesson per file — this is what you edit
     matter/*.md        how-to page and back cover
   content.config.ts    Zod schema; a typo here fails the build
+  data/devices/        device profiles — the only place an instrument is described
   lib/diagrams.mjs     dependency-free SVG drawing primitives
   components/          Diagram, ExerciseBody, LogStrip, Cover, BackMatter
   pages/
@@ -188,6 +246,7 @@ src/
     print.astro        16 A5 pages, reading order
   styles/              tokens (shared) + print + reader
 scripts/
+  check-device-profiles.mjs  profile schema assertions, incl. deliberate breakage
   check-diagrams.mjs   geometry assertions, no browser needed
   render-pdf.mjs       Playwright -> A5 PDF, with overflow detection
   impose.mjs           pdf-lib -> A4 saddle-stitch sheets
