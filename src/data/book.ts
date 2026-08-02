@@ -5,7 +5,7 @@
 export const BOOK = {
   title: 'OP-Z FIELD MANUAL',
   subtitle: 'a practice zine for hands and ears',
-  edition: 'vol. 1  ·  thirteen exercises',
+  edition: 'vol. 1  ·  twenty-nine exercises',
   kicker: 'UNOFFICIAL · FOR THE OP-Z',
   coverFields: ['this copy belongs to', 'started'],
   coverFoot: 'fold · staple · keep it with the instrument',
