@@ -1,6 +1,6 @@
 ---
-num: "14"
-order: 14
+num: "26"
+order: 26
 tag: "RHYTHM"
 title: "House — four on the floor"
 why: "The steadiest beat in electronic music, and the ruler every other groove bends against. If your fingers own four-on-the-floor, everything after this is a deviation from it you can hear."

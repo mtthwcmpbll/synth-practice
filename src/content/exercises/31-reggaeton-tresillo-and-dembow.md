@@ -1,6 +1,6 @@
 ---
-num: "19"
-order: 19
+num: "31"
+order: 31
 tag: "RHYTHM"
 title: "Reggaeton — the tresillo and the dembow"
 why: "One rhythm underpins reggaeton, dancehall, Latin house, and a huge slice of global pop: the tresillo, a 3-3-2 grouping of the 16 steps. Learn to feel it and you have the key to the dembow — the beat behind more hits than almost any other."

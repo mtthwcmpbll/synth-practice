@@ -1,6 +1,6 @@
 ---
-num: "18"
-order: 18
+num: "30"
+order: 30
 tag: "RHYTHM"
 title: "Trap — the hi-hat roll"
 why: "Trap is half-time drums with a hi-hat that will not sit still. You program a sparse, syncopated 808 and then decorate one track with rolls — retriggers that pack two, three, four hits into a single step. This is your introduction to sub-step programming."

@@ -1,6 +1,6 @@
 ---
-num: "23"
-order: 23
+num: "35"
+order: 35
 tag: "RHYTHM"
 title: "UK garage — the 2-step shuffle"
 why: "Garage is house that skipped its own beat. The kicks dodge the floor, the snare keeps 2 and 4, and everything is drenched in swing. This is the exercise where you push the groove control past tasteful and learn what heavy shuffle actually feels like."

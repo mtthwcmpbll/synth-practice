@@ -1,10 +1,13 @@
 # OP-Z Field Manual
 
-A practice zine for the Teenage Engineering OP-Z. Twenty-nine exercises that drill
+A practice zine for the Teenage Engineering OP-Z. Forty-one exercises that drill
 instrument mechanics and music theory together, with an ear/tone layer on every
-page — the last sixteen a drum-programming set that walks the common patterns of
-house, techno, breakbeat, hip-hop, trap, reggaeton, afrobeats, polyrhythm, drum &
-bass, UK garage, dubstep, reggae, disco, electro, baile funk, and gqom.
+page — a twelve-exercise harmony section covering intervals, seventh chords, sus
+and add colours, and chord progressions from the twelve-bar blues to secondary
+dominants, borrowed chords, and modes; then a sixteen-exercise drum-programming
+set that walks the common patterns of house, techno, breakbeat, hip-hop, trap,
+reggaeton, afrobeats, polyrhythm, drum & bass, UK garage, dubstep, reggae, disco,
+electro, baile funk, and gqom.
 
 Authored as an Astro site. Read it on your phone, then print it as a
 saddle-stitched A4 booklet.
@@ -99,7 +102,7 @@ inside the DO section of `ExerciseBody.astro` — the layout doesn't care.
 ### Page count
 
 Saddle stitch needs a page count divisible by four. The book is currently
-cover + how-to + 29 exercises + back cover = 32. **Add exercises in fours**, or
+cover + how-to + 41 exercises + back cover = 44. **Add exercises in fours**, or
 pad with blank pages. `print.astro` throws at build time and `impose.mjs`
 refuses to run otherwise.
 

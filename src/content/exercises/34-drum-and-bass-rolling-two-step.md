@@ -1,6 +1,6 @@
 ---
-num: "22"
-order: 22
+num: "34"
+order: 34
 tag: "RHYTHM"
 title: "Drum & bass — the rolling two-step"
 why: "Take the breakbeat you already know and cut the backbeat in half. At 174 BPM the snare lands once, on beat 3, and the kick rolls underneath it. Learning to feel a bar as two big halves instead of four beats is the door to jungle, DnB, and every half-time groove after."

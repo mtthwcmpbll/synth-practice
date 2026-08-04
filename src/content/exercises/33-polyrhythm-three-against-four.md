@@ -1,6 +1,6 @@
 ---
-num: "21"
-order: 21
+num: "33"
+order: 33
 tag: "RHYTHM"
 title: "Polyrhythm — three against four"
 why: "The capstone. Every pattern so far shared one 16-step bar. Here you give two tracks different lengths and let them walk out of phase, so the loop never repeats the same way twice. This is the OP-Z’s quiet superpower and the deepest groove trick in the book."

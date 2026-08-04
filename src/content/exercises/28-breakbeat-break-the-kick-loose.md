@@ -1,6 +1,6 @@
 ---
-num: "16"
-order: 16
+num: "28"
+order: 28
 tag: "RHYTHM"
 title: "Breakbeat — break the kick loose"
 why: "Every groove so far nailed the kick to the beat. Breakbeat unpins it. The moment the kick starts landing between the beats you have left the four-on-the-floor world and entered jungle, breaks, and drum & bass."

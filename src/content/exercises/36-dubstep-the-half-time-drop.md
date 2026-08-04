@@ -1,6 +1,6 @@
 ---
-num: "24"
-order: 24
+num: "36"
+order: 36
 tag: "RHYTHM"
 title: "Dubstep — the half-time drop"
 why: "Trap taught you to fill a half-time bar; dubstep teaches you to empty one. One enormous snare on beat 3, a kick with a single pickup, and silence everywhere else so the bass can move. Restraint is a rhythm, and this is the page where you practise it."

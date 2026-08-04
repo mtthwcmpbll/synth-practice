@@ -1,6 +1,6 @@
 ---
-num: "17"
-order: 17
+num: "29"
+order: 29
 tag: "RHYTHM"
 title: "Hip-hop — swing and the ghost note"
 why: "Boom-bap is a straight pattern played crooked. The notes are simple; the feel comes from swing and from quiet snares you almost don’t hear. This is where a sequence stops sounding quantised and starts sounding played."

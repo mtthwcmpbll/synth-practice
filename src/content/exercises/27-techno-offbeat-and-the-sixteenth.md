@@ -1,6 +1,6 @@
 ---
-num: "15"
-order: 15
+num: "27"
+order: 27
 tag: "RHYTHM"
 title: "Techno — the offbeat and the 16th"
 why: "Techno keeps house’s kick and throws away its friendliness. The groove now lives in the hats: a driving 16th shimmer under an offbeat that never lets up. This is where you learn to make a machine feel relentless."
